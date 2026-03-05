@@ -1,0 +1,198 @@
+/* ===== 全局样式 ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #0a0015;
+  color: #f0e6ff;
+  font-family: 'Microsoft YaHei', '微软雅黑', sans-serif;
+  overflow: hidden;
+  height: 100vh; width: 100vw;
+}
+
+.screen {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.hidden { display: none !important; }
+
+/* ===== 开始界面 ===== */
+#start-screen {
+  background: radial-gradient(ellipse at center, #1a0030 0%, #0a0015 70%);
+  overflow-y: auto; align-items: flex-start; padding: 20px 0;
+}
+.start-content {
+  max-width: 680px; width: 90%;
+  text-align: center; padding: 20px;
+  margin: auto;
+}
+.game-title {
+  font-size: 2.8rem; color: #f9d4ff;
+  text-shadow: 0 0 20px #c77dff, 0 0 40px #7b2fff;
+  margin-bottom: 6px; letter-spacing: 4px;
+}
+.game-subtitle {
+  font-size: 1.1rem; color: #c77dff;
+  margin-bottom: 20px; letter-spacing: 2px;
+}
+.story-box {
+  background: rgba(120,50,200,0.15);
+  border: 1px solid rgba(199,125,255,0.3);
+  border-radius: 12px; padding: 20px;
+  text-align: left; margin-bottom: 24px;
+}
+.story-box h3 { color: #e0aaff; text-align: center; margin-bottom: 10px; letter-spacing: 2px; }
+.story-box p  { line-height: 1.9; color: #d4b8f0; font-size: 0.92rem; }
+.story-box strong { color: #f9d4ff; }
+.story-box em     { color: #c77dff; }
+.divider { border-top: 1px solid rgba(199,125,255,0.2); margin: 14px 0; }
+.goal-list { list-style: none; padding: 0; }
+.goal-list li { padding: 4px 0; color: #d4b8f0; font-size: 0.9rem; line-height: 1.6; }
+
+/* ===== 按钮主样式 ===== */
+.btn-main {
+  background: linear-gradient(135deg, #7b2fff, #c77dff);
+  border: none; border-radius: 30px; color: white;
+  font-size: 1.1rem; padding: 12px 36px; cursor: pointer;
+  letter-spacing: 2px; box-shadow: 0 0 20px rgba(123,47,255,0.6);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-main:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(123,47,255,0.9); }
+
+/* ===== 游戏主界面 ===== */
+#game-screen { background: #0a0015; align-items: stretch; }
+#game-container { display: flex; flex-direction: column; height: 100vh; width: 100vw; }
+
+/* ===== HUD ===== */
+#hud {
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(10,0,30,0.97);
+  border-bottom: 1px solid rgba(199,125,255,0.3);
+  padding: 6px 14px; height: 86px; flex-shrink: 0;
+  gap: 10px;
+}
+.hud-left  { display: flex; flex-direction: column; gap: 4px; min-width: 220px; }
+.hud-right { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; min-width: 180px; }
+.hud-center { text-align: center; flex: 1; }
+
+.hud-item { display: flex; align-items: center; gap: 6px; }
+.exp-row  { margin-top: -1px; }
+
+.hud-label { font-size: 0.75rem; color: #c77dff; white-space: nowrap; min-width: 40px; }
+.exp-label { min-width: 28px; font-size: 0.7rem; }
+
+.hero-level-badge {
+  font-size: 0.7rem; font-weight: bold;
+  color: #ffd700; background: rgba(255,215,0,0.15);
+  border: 1px solid rgba(255,215,0,0.4);
+  border-radius: 4px; padding: 1px 4px; white-space: nowrap;
+}
+
+.bar-bg {
+  width: 110px; height: 9px;
+  background: rgba(255,255,255,0.1); border-radius: 5px; overflow: hidden;
+}
+.exp-bg { width: 110px; height: 5px; }
+
+.bar { height: 100%; border-radius: 5px; transition: width 0.3s; }
+.hero-bar { background: linear-gradient(90deg, #ff6b9d, #ff9ed2); width: 100%; }
+.base-bar { background: linear-gradient(90deg, #4fa8ff, #a8d8ff); width: 100%; }
+.boss-bar { background: linear-gradient(90deg, #ff2d55, #ff6b6b); width: 100%; }
+.exp-bar  { background: linear-gradient(90deg, #ffd700, #ffec6e); width: 0%; }
+
+.bar-text { font-size: 0.7rem; color: #d4b8f0; white-space: nowrap; }
+
+.wave-info { font-size: 1rem; color: #f9d4ff; font-weight: bold; text-shadow: 0 0 10px #c77dff; margin-bottom: 3px; }
+
+.boss-hp-area { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.boss-hp-area .hud-label { min-width: unset; }
+#boss-lives { display: flex; gap: 6px; font-size: 0.9rem; }
+.boss-life.dead { opacity: 0.2; }
+.boss-bar-bg { width: 180px; height: 7px; }
+
+.resource-item { font-size: 0.85rem; color: #e0aaff; }
+
+.btn-magic-up {
+  background: rgba(100,30,180,0.5);
+  border: 1px solid rgba(199,125,255,0.4);
+  border-radius: 6px; color: #f0e6ff;
+  font-size: 0.72rem; padding: 3px 8px; cursor: pointer;
+  transition: all 0.2s; white-space: nowrap;
+}
+.btn-magic-up:hover { background: rgba(150,60,220,0.7); border-color: #c77dff; }
+.btn-magic-up:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ===== Canvas ===== */
+#game-canvas { flex: 1; display: block; cursor: crosshair; }
+
+/* ===== 底部操作栏 ===== */
+#action-bar {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(10,0,30,0.97);
+  border-top: 1px solid rgba(199,125,255,0.3);
+  padding: 8px 14px; height: 86px; flex-shrink: 0;
+}
+
+.action-group {
+  display: flex; flex-direction: column; gap: 4px;
+  border-right: 1px solid rgba(199,125,255,0.15);
+  padding-right: 10px;
+}
+.action-group:last-child { border-right: none; flex: 1; }
+
+.group-label {
+  font-size: 0.68rem; color: rgba(199,125,255,0.6);
+  letter-spacing: 1px; text-align: center;
+}
+
+.action-btns { display: flex; gap: 6px; }
+
+.btn-action {
+  border-radius: 8px; border: 1px solid; color: white;
+  font-size: 0.82rem; padding: 6px 10px; cursor: pointer;
+  text-align: center; line-height: 1.4; transition: all 0.2s;
+  min-width: 72px;
+}
+.btn-action:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-action small { font-size: 0.68rem; opacity: 0.8; }
+
+.shield-btn { background: linear-gradient(135deg,#0d3a7a,#2a6aaa); border-color: #4fa8ff; }
+.shield-btn:hover:not(:disabled) { background: linear-gradient(135deg,#1a5aaa,#4fa8ff); box-shadow: 0 0 12px rgba(79,168,255,0.5); }
+
+.sword-btn  { background: linear-gradient(135deg,#0a4a28,#1a8844); border-color: #4eff91; }
+.sword-btn:hover:not(:disabled) { background: linear-gradient(135deg,#1a6a38,#4eff91); box-shadow: 0 0 12px rgba(78,255,145,0.5); }
+
+.archer-btn { background: linear-gradient(135deg,#3a0a7a,#7b2fff); border-color: #c77dff; }
+.archer-btn:hover:not(:disabled) { background: linear-gradient(135deg,#5a1aaa,#c77dff); box-shadow: 0 0 12px rgba(199,125,255,0.5); }
+
+.tower-btn  { background: linear-gradient(135deg,#4a3a00,#8b6914); border-color: #ffd700; }
+.tower-btn:hover:not(:disabled) { background: linear-gradient(135deg,#6a5a10,#ffd700); box-shadow: 0 0 12px rgba(255,215,0,0.5); }
+.tower-btn.active { background: linear-gradient(135deg,#ffd700,#ffec6e); color: #333; border-color: #fff; }
+
+/* ===== 装备区 ===== */
+.equip-group { padding-right: 0; }
+.equip-section { display: flex; gap: 10px; }
+.equip-item {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 4px; font-size: 0.78rem; color: #e0aaff;
+}
+.btn-upgrade {
+  background: rgba(100,30,180,0.5);
+  border: 1px solid rgba(199,125,255,0.4);
+  border-radius: 6px; color: #f0e6ff;
+  font-size: 0.7rem; padding: 3px 8px; cursor: pointer;
+  transition: all 0.2s; white-space: nowrap;
+}
+.btn-upgrade:hover:not(:disabled) { background: rgba(150,60,220,0.7); border-color: #c77dff; }
+.btn-upgrade:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ===== 结局界面 ===== */
+#end-screen { background: radial-gradient(ellipse at center,#1a0030 0%,#0a0015 70%); flex-direction: column; }
+.end-content { text-align: center; padding: 40px; }
+.end-icon { font-size: 5rem; margin-bottom: 20px; animation: pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+#end-title { font-size: 2.8rem; margin-bottom: 16px; text-shadow: 0 0 20px #c77dff; }
+#end-text {
+  font-size: 1rem; color: #d4b8f0;
+  max-width: 480px; line-height: 1.9;
+  margin: 0 auto 26px; white-space: pre-line;
+}

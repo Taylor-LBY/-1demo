@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>魔法少女RTS - 星之契约</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 开始界面 -->
+  <div id="start-screen" class="screen">
+    <div class="start-content">
+      <h1 class="game-title">⭐ 星之契约 ⭐</h1>
+      <h2 class="game-subtitle">魔法少女 · 实时战略</h2>
+      <div class="story-box">
+        <h3>── 故事背景 ──</h3>
+        <p>
+          普通高中生<strong>白羽星奈</strong>，某天在回家途中遇见了神秘星灵"露米"。<br/>
+          星灵告诉她：来自异界的魔物正在侵蚀人间，而她是被星辰选中的人。<br/><br/>
+          从那一刻起，星奈获得了将魔力具现化的力量——<br/>
+          她可以召唤光之小兵对抗魔物，以英雄之身驰骋战场，建造防御塔守护家园。<br/><br/>
+          然而魔王<strong>暗夜噬星者</strong>坐镇黑暗城堡，麾下魔物源源不断……<br/><br/>
+          <em>守护平静的校园生活，就从这场战斗开始。</em>
+        </p>
+        <div class="divider"></div>
+        <h3>── 游戏目标 ──</h3>
+        <ul class="goal-list">
+          <li>🔮 消耗魔力召唤三种精灵兵，抵御魔物的波次进攻</li>
+          <li>⚔️ 控制英雄星奈战斗，击杀获得残骸与经验值（最高10级）</li>
+          <li>🏰 用残骸建造防御塔，升级魔力上限与英雄装备</li>
+          <li>👑 击退三波魔物后迎战坐拥三条命的魔王，保卫人间！</li>
+        </ul>
+        <div class="divider"></div>
+        <h3>── 操作说明 ──</h3>
+        <ul class="goal-list">
+          <li>🖱️ <strong>左键点击地面</strong> — 移动英雄星奈</li>
+          <li>🧚 <strong>下方三种精灵按钮</strong> — 召唤对应兵种</li>
+          <li>🏰 <strong>[建造防御塔]</strong> — 点击后在我方半场放置（最多5座）</li>
+          <li>🖱️ <strong>点击已建塔</strong> — 升级防御塔</li>
+          <li>⬆️ <strong>[升级魔力]</strong> — 消耗残骸提升魔力上限与回复速度</li>
+        </ul>
+      </div>
+      <button id="start-btn" class="btn-main">✨ 开始冒险 ✨</button>
+    </div>
+  </div>
+
+  <!-- 游戏主界面 -->
+  <div id="game-screen" class="screen hidden">
+    <div id="game-container">
+
+      <!-- 顶部HUD -->
+      <div id="hud">
+        <div class="hud-left">
+          <div class="hud-item">
+            <span class="hud-label">⭐ 星奈</span>
+            <span id="hero-level" class="hero-level-badge">Lv.1</span>
+            <div class="bar-bg"><div id="hero-hp-bar" class="bar hero-bar"></div></div>
+            <span id="hero-hp-text" class="bar-text">200/200</span>
+          </div>
+          <div class="hud-item exp-row">
+            <span class="hud-label exp-label">经验</span>
+            <div class="bar-bg exp-bg"><div id="hero-exp-bar" class="bar exp-bar"></div></div>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">🏰 基地</span>
+            <div class="bar-bg"><div id="base-hp-bar" class="bar base-bar"></div></div>
+            <span id="base-hp-text" class="bar-text">800/800</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div id="wave-info" class="wave-info">第 1 波 准备中...</div>
+          <div id="boss-hp-area" class="boss-hp-area hidden">
+            <span class="hud-label">👑 暗夜噬星者</span>
+            <div id="boss-lives">
+              <span class="boss-life" id="boss-life-1">❤️</span>
+              <span class="boss-life" id="boss-life-2">❤️</span>
+              <span class="boss-life" id="boss-life-3">❤️</span>
+            </div>
+            <div class="bar-bg boss-bar-bg"><div id="boss-hp-bar" class="bar boss-bar"></div></div>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="resource-item">🔮 魔力：<span id="magic-val">50</span> / <span id="magic-max">100</span></div>
+          <div class="resource-item">💀 残骸：<span id="debris-val">0</span></div>
+          <button id="btn-magic-up" class="btn-magic-up">⬆ 魔力上限</button>
+        </div>
+      </div>
+
+      <!-- Canvas -->
+      <canvas id="game-canvas"></canvas>
+
+      <!-- 底部操作栏 -->
+      <div id="action-bar">
+        <!-- 兵种召唤 -->
+        <div class="action-group">
+          <div class="group-label">召唤精灵</div>
+          <div class="action-btns">
+            <button id="btn-shield" class="btn-action shield-btn">
+              🛡️ 盾精灵<br/><small>20魔力</small>
+            </button>
+            <button id="btn-sword" class="btn-action sword-btn">
+              ⚔️ 剑精灵<br/><small>25魔力</small>
+            </button>
+            <button id="btn-archer" class="btn-action archer-btn">
+              🏹 弓精灵<br/><small>30魔力</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- 防御塔 -->
+        <div class="action-group">
+          <div class="group-label">防御建造</div>
+          <div class="action-btns">
+            <button id="btn-tower" class="btn-action tower-btn">
+              🏰 防御塔<br/><small>15残骸</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- 装备升级 -->
+        <div class="action-group equip-group">
+          <div class="group-label">装备升级</div>
+          <div class="equip-section">
+            <div class="equip-item">
+              <span>⚔️ 魔法杖 <span id="wand-lv">Lv.1</span></span>
+              <button class="btn-upgrade" data-type="wand">升级 <span id="wand-cost">3</span>残骸</button>
+            </div>
+            <div class="equip-item">
+              <span>🛡️ 魔法袍 <span id="robe-lv">Lv.1</span></span>
+              <button class="btn-upgrade" data-type="robe">升级 <span id="robe-cost">3</span>残骸</button>
+            </div>
+            <div class="equip-item">
+              <span>💎 魔宝石 <span id="gem-lv">Lv.1</span></span>
+              <button class="btn-upgrade" data-type="gem">升级 <span id="gem-cost">3</span>残骸</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 结局界面 -->
+  <div id="end-screen" class="screen hidden">
+    <div class="end-content">
+      <div id="end-icon" class="end-icon">🏆</div>
+      <h1 id="end-title">胜利！</h1>
+      <p id="end-text"></p>
+      <button id="restart-btn" class="btn-main">🔄 再次挑战</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
